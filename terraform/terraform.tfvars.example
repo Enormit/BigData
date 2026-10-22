@@ -1,0 +1,37 @@
+# AWS Provider Configuration
+aws_region   = "ap-southeast-1"
+project_name = "ecom-bigdata"
+environment  = "dev"
+
+# ==============================================================================
+# EC2 INGESTION: Nạp ALL DATA vào S3 1 lần duy nhất, sau đó tự tắt để tiết kiệm chi phí
+# ==============================================================================
+enable_ec2_ingestion = true
+ec2_instance_type    = "t3.medium"
+ec2_ebs_volume_size  = 35
+ssh_allowed_cidr     = "0.0.0.0/0"
+dataset_filename     = "2019-Oct.csv"
+ec2_auto_shutdown    = true   # Tự động tắt máy EC2 sau khi nạp xong all data vào S3
+
+# Kaggle Credentials (Để trống nếu muốn EC2 tự sinh bộ dữ liệu mẫu lớn 500k dòng test ngay)
+kaggle_username = ""
+kaggle_key      = ""
+
+# ==============================================================================
+# AWS GLUE PROCESSING: Chế độ DEMO xử lý một phần dữ liệu nhanh và tiết kiệm DPU
+# ==============================================================================
+glue_version            = "4.0"
+glue_worker_type        = "G.1X"
+glue_number_of_workers  = 2
+glue_job_timeout        = 30
+
+# Chế độ DEMO: true = chỉ xử lý 500,000 bản ghi để demo nhanh và rẻ; false = xử lý 100% full dataset
+glue_demo_mode  = true
+glue_demo_limit = 500000
+
+# ==============================================================================
+# BẢO VỆ DỮ LIỆU S3:
+# S3 Raw và S3 Processed đã được khóa bằng "prevent_destroy = true" và "force_destroy = false"
+# trong file s3.tf, đảm bảo khi chạy "terraform destroy", toàn bộ dữ liệu trên S3
+# KHÔNG BAO GIỜ BỊ XÓA!
+# ==============================================================================
