@@ -9,10 +9,19 @@ echo "Target S3 Raw Bucket: s3://${raw_bucket_name}/input/"
 echo "Target Dataset File: ${dataset_filename}"
 echo "================================================================="
 
+# Setup 8GB Swap space to prevent OOM when downloading multi-GB datasets via Kaggle API
+if [ ! -f /swapfile ]; then
+    echo "Configuring 8GB Swap space..."
+    fallocate -l 8G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=8192
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+fi
+
 # 1. Update OS & install prerequisites
 echo "[STEP 1/5] Installing dependencies..."
 if command -v dnf >/dev/null 2>&1; then
-    dnf install -y unzip curl python3-pip
+    dnf install -y --allowerasing unzip curl python3-pip
 elif command -v apt-get >/dev/null 2>&1; then
     apt-get update -y && apt-get install -y unzip curl python3-pip
 fi
@@ -44,9 +53,19 @@ EOF
     pip3 install --quiet kaggle
     echo "[STEP 3/5] Downloading official dataset from Kaggle API..."
     start_dl=$(date +%s)
-    if kaggle datasets download -d mkechinov/ecommerce-behavior-data-from-multi-category-store; then
+    if kaggle datasets download -d mkechinov/ecommerce-behavior-data-from-multi-category-store -f "${dataset_filename}"; then
         end_dl=$(date +%s)
-        echo "Kaggle download completed in $((end_dl - start_dl))s."
+        echo "Kaggle download of ${dataset_filename} completed in $((end_dl - start_dl))s."
+        echo "Unzipping ${dataset_filename}..."
+        if [ -f "${dataset_filename}.zip" ]; then
+            unzip -o "${dataset_filename}.zip"
+        elif [ -f "${dataset_filename}" ]; then
+            echo "${dataset_filename} already ready."
+        fi
+        DOWNLOAD_SUCCESS=true
+    elif kaggle datasets download -d mkechinov/ecommerce-behavior-data-from-multi-category-store; then
+        end_dl=$(date +%s)
+        echo "Kaggle full download completed in $((end_dl - start_dl))s."
         echo "Unzipping ${dataset_filename}..."
         unzip -o ecommerce-behavior-data-from-multi-category-store.zip "${dataset_filename}"
         DOWNLOAD_SUCCESS=true

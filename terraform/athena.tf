@@ -1,8 +1,9 @@
 # 1. Athena Workgroup
 resource "aws_athena_workgroup" "analytics_wg" {
-  name        = "${var.project_name}_${var.environment}_wg"
-  description = "Athena workgroup for eCommerce Big Data Analytics"
-  state       = "ENABLED"
+  name          = "${var.project_name}_${var.environment}_wg"
+  description   = "Athena workgroup for eCommerce Big Data Analytics"
+  state         = "ENABLED"
+  force_destroy = true
 
   configuration {
     enforce_workgroup_configuration    = true
