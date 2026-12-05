@@ -33,7 +33,7 @@ variable "processed_data_prefix" {
 variable "enable_ec2_ingestion" {
   description = "Whether to provision the EC2 Ingestion instance for downloading Kaggle data"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "ec2_instance_type" {

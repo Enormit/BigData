@@ -18,6 +18,7 @@ terraform.tfvars
 *.zip
 *.parquet
 *.gz
+local_output/
 
 # Python
 __pycache__/

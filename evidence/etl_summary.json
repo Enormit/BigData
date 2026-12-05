@@ -1,0 +1,19 @@
+{
+  "job_name": "ecom-bigdata-dev-etl-job",
+  "status": "SUCCEEDED",
+  "runtime": "AWS_GLUE",
+  "mode": "FULL_DATASET",
+  "ec2_total_raw_records_in_s3": 42448764,
+  "input_records_processed": 42448764,
+  "valid_processed_records": 42349874,
+  "dropped_anomalies_and_duplicates_count": 98890,
+  "data_retention_percentage": 99.77,
+  "elapsed_seconds": 684.31,
+  "throughput_records_per_sec": 62031.2,
+  "output_format": "Parquet (Snappy)",
+  "partitions": [
+    "year",
+    "month",
+    "event_type"
+  ]
+}

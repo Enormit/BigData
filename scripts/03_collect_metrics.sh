@@ -11,7 +11,14 @@ TF_DIR="$PROJECT_ROOT/terraform"
 cd "$TF_DIR"
 RAW_BUCKET=$(terraform output -raw s3_raw_bucket 2>/dev/null || echo "")
 PROCESSED_BUCKET=$(terraform output -raw s3_processed_bucket 2>/dev/null || echo "")
+ARTIFACTS_BUCKET=$(terraform output -raw s3_artifacts_bucket 2>/dev/null || echo "")
 GLUE_JOB_NAME=$(terraform output -raw glue_job_name 2>/dev/null || echo "")
+GLUE_DB=$(terraform output -raw glue_database_name 2>/dev/null || echo "ecom_bigdata_dev_db")
+ATHENA_WG=$(terraform output -raw athena_workgroup 2>/dev/null || echo "primary")
+ATHENA_OUT=$(terraform output -raw athena_query_results_s3_path 2>/dev/null || echo "")
+
+EVIDENCE_DIR="$PROJECT_ROOT/evidence"
+mkdir -p "$EVIDENCE_DIR"
 
 if [ -z "$RAW_BUCKET" ] || [ -z "$PROCESSED_BUCKET" ]; then
     echo "LỖI: Chưa có thông tin S3 Buckets từ Terraform."
@@ -61,6 +68,55 @@ if [ -n "$LATEST_RUN_ID" ] && [ "$LATEST_RUN_ID" != "None" ]; then
     echo " - Số Worker phân tán cấp phát:           2 Workers G.1X ($DPU_HOURS DPU)"
 fi
 
+# 5. Tải etl_summary.json từ S3 Artifacts
+if [ -n "$ARTIFACTS_BUCKET" ]; then
+    echo "Đang tải etl_summary.json từ s3://$ARTIFACTS_BUCKET/metrics/etl_summary.json..."
+    if aws s3 cp "s3://$ARTIFACTS_BUCKET/metrics/etl_summary.json" "$EVIDENCE_DIR/etl_summary.json" 2>/dev/null; then
+        echo " -> Đã lưu vào $EVIDENCE_DIR/etl_summary.json"
+        cat "$EVIDENCE_DIR/etl_summary.json"
+    else
+        echo " -> Chưa tìm thấy metrics JSON trên S3 (hãy chạy Glue Job trước)."
+    fi
+fi
+
+# 6. Chạy Athena Queries tự động và lưu kết quả minh chứng
+run_athena_query() {
+    local label="$1"
+    local sql="$2"
+    local out_file="$3"
+
+    local qid
+    qid=$(aws athena start-query-execution \
+        --query-string "$sql" \
+        --query-execution-context "Database=$GLUE_DB" \
+        --work-group "$ATHENA_WG" \
+        --result-configuration "OutputLocation=$ATHENA_OUT" \
+        --query "QueryExecutionId" --output text)
+
+    local state="RUNNING"
+    while [ "$state" = "RUNNING" ] || [ "$state" = "QUEUED" ]; do
+        sleep 2
+        state=$(aws athena get-query-execution --query-execution-id "$qid" --query "QueryExecution.Status.State" --output text)
+    done
+
+    echo " -> Athena [$label]: $state (QueryExecutionId: $qid)"
+    if [ "$state" = "SUCCEEDED" ]; then
+        aws athena get-query-execution --query-execution-id "$qid" \
+            --query "QueryExecution.Statistics" --output json > "$EVIDENCE_DIR/${out_file}_stats.json"
+        if [ -n "$out_file" ] && [ "$out_file" != "repair" ]; then
+            aws athena get-query-results --query-execution-id "$qid" --output json > "$EVIDENCE_DIR/${out_file}_results.json"
+        fi
+    fi
+}
+
+if [ -n "$ATHENA_OUT" ]; then
+    echo "--------------------------------------------------------------------------------"
+    echo "ĐANG CHẠY TRUY VẤN KIỂM CHỨNG TRÊN AMAZON ATHENA..."
+    run_athena_query "MSCK REPAIR" "MSCK REPAIR TABLE ${GLUE_DB}.events;" "repair"
+    run_athena_query "Conversion Funnel" "SELECT event_type, COUNT(*) AS total_events, COUNT(DISTINCT user_id) AS unique_active_users FROM ${GLUE_DB}.events GROUP BY event_type ORDER BY total_events DESC;" "funnel"
+    run_athena_query "Top 10 Brands" "SELECT brand, COUNT(*) AS total_orders, ROUND(SUM(price), 2) AS total_revenue_usd FROM ${GLUE_DB}.events WHERE event_type = 'purchase' AND brand != 'generic' GROUP BY brand ORDER BY total_revenue_usd DESC LIMIT 10;" "top_brands"
+fi
+
 echo "================================================================================"
-echo "DỮ LIỆU ĐÃ SẴN SÀNG ĐỂ ĐƯA VÀO BÁO CÁO TẠI docs/03_experimental_results.md"
+echo "MINH CHỨNG ĐÃ ĐƯỢC LƯU TẠI $EVIDENCE_DIR/"
 echo "================================================================================"

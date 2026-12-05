@@ -1,0 +1,92 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="kaggle" value="&lt;b&gt;Kaggle Dataset&lt;/b&gt;&lt;br&gt;2019-Oct.csv&lt;br&gt;5.3 GiB (42.45M dòng)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#EEF4FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="40" y="105" width="185" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="terraform" value="&lt;b&gt;Terraform IaC&lt;/b&gt;&lt;br&gt;Tự động cấp phát hạ tầng&lt;br&gt;(S3, IAM, EC2, Glue, Athena)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3EEFF;strokeColor=#7C3AED;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="40" y="345" width="185" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="aws_cloud" value="AWS Cloud — Region ap-southeast-1 (Singapore)" style="swimlane;startSize=32;fillColor=#F8FAFC;strokeColor=#334155;fontColor=#0F172A;fontStyle=1;fontSize=13;rounded=1;arcSize=4;html=1;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="355" y="40" width="1250" height="490" as="geometry"/>
+    </mxCell>
+    <mxCell id="ec2_card" value="&lt;b&gt;EC2 Ingestion&lt;/b&gt;&lt;br&gt;t3.medium (Auto-off)&lt;br&gt;Tải &amp;amp; đẩy dữ liệu 1 lần" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#ED7100;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="40" y="60" width="195" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="ec2_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#ED7100;strokeColor=#ffffff;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;html=1;pointerEvents=0;" vertex="1" parent="ec2_card">
+      <mxGeometry x="76" y="10" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="raw_card" value="&lt;b&gt;S3 Raw Zone&lt;/b&gt;&lt;br&gt;CSV gốc không nén&lt;br&gt;5,406.01 MB (5.3 GiB)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#7AA116;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="345" y="60" width="195" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="raw_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#7AA116;strokeColor=#ffffff;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;html=1;pointerEvents=0;" vertex="1" parent="raw_card">
+      <mxGeometry x="76" y="10" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="glue_card" value="&lt;b&gt;AWS Glue 4.0 ETL&lt;/b&gt;&lt;br&gt;PySpark (2x G.1X = 2 DPUs)&lt;br&gt;62,031.2 dòng/giây" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#8C4FFF;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="650" y="60" width="205" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="glue_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#8C4FFF;strokeColor=#ffffff;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;html=1;pointerEvents=0;" vertex="1" parent="glue_card">
+      <mxGeometry x="81" y="10" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="proc_card" value="&lt;b&gt;S3 Processed Zone&lt;/b&gt;&lt;br&gt;Parquet + Snappy (1.9 GiB)&lt;br&gt;year / month / event_type" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#7AA116;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="975" y="60" width="235" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="proc_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#7AA116;strokeColor=#ffffff;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;html=1;pointerEvents=0;" vertex="1" parent="proc_card">
+      <mxGeometry x="96" y="10" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="iam_card" value="&lt;b&gt;AWS IAM &amp;amp; Bảo Mật&lt;/b&gt;&lt;br&gt;Role EC2 &amp;amp; Glue tối thiểu&lt;br&gt;Mã hóa S3 AES-256" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#0F172A;fontSize=11;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="40" y="300" width="195" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="cw_card" value="&lt;b&gt;Artifacts &amp;amp; CloudWatch&lt;/b&gt;&lt;br&gt;etl_summary.json&lt;br&gt;Spark UI &amp;amp; Job Logs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E7157B;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="650" y="300" width="205" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="cw_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#E7157B;strokeColor=#ffffff;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;html=1;pointerEvents=0;" vertex="1" parent="cw_card">
+      <mxGeometry x="81" y="10" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="cat_card" value="&lt;b&gt;Glue Data Catalog&lt;/b&gt;&lt;br&gt;ecom_bigdata_dev_db&lt;br&gt;(raw_events &amp;amp; events)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#8C4FFF;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="345" y="300" width="195" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="cat_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#8C4FFF;strokeColor=none;aspect=fixed;shape=mxgraph.aws4.glue_data_catalog;html=1;pointerEvents=0;" vertex="1" parent="cat_card">
+      <mxGeometry x="78" y="10" width="39" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="ath_card" value="&lt;b&gt;Amazon Athena&lt;/b&gt;&lt;br&gt;Serverless SQL&lt;br&gt;Workgroup: ecom-bigdata_dev_wg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#8C4FFF;fontColor=#0F172A;fontSize=11;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="aws_cloud">
+      <mxGeometry x="975" y="300" width="235" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="ath_ico" value="" style="sketch=0;outlineConnect=0;fillColor=#8C4FFF;strokeColor=#ffffff;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;html=1;pointerEvents=0;" vertex="1" parent="ath_card">
+      <mxGeometry x="96" y="10" width="42" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="e1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#2563EB;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="kaggle" target="ec2_card" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e2" value="Provision IaC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=2;strokeColor=#7C3AED;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="terraform" target="iam_card" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e3" value="Multipart CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#15803D;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="ec2_card" target="raw_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e4" value="Đọc 5.3 GiB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#15803D;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="raw_card" target="glue_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e5" value="Ghi Parquet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#6D28D9;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="glue_card" target="proc_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e6" value="Bảng raw_events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#64748B;fontColor=#334155;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="raw_card" target="cat_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e7" value="Logs &amp;amp; Metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#BE185D;fontColor=#334155;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="glue_card" target="cw_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e8" value="Quét Parquet (2.53 MB)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#15803D;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="proc_card" target="ath_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e9" value="Tra cứu Metadata (raw_events &amp;amp; events)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#6D28D9;fontColor=#334155;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" source="cat_card" target="ath_card" parent="aws_cloud">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="442" y="456"/>
+          <mxPoint x="1092" y="456"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

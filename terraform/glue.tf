@@ -29,6 +29,7 @@ resource "aws_glue_job" "ecom_etl_job" {
     "--TempDir"                          = "s3://${aws_s3_bucket.artifacts.id}/temporary/"
     "--RAW_S3_PATH"                      = "s3://${aws_s3_bucket.raw.id}/${var.raw_data_prefix}"
     "--PROCESSED_S3_PATH"                = "s3://${aws_s3_bucket.processed.id}/${var.processed_data_prefix}"
+    "--METRICS_S3_PATH"                  = "s3://${aws_s3_bucket.artifacts.id}/metrics/etl_summary.json"
     "--enable-glue-datacatalog"          = "true"
     "--DEMO_MODE"                        = var.glue_demo_mode ? "true" : "false"
     "--DEMO_RECORD_LIMIT"                = tostring(var.glue_demo_limit)
@@ -145,6 +146,74 @@ resource "aws_glue_catalog_table" "events_table" {
     }
     columns {
       name = "day_of_week"
+      type = "string"
+    }
+  }
+
+  depends_on = [aws_glue_catalog_database.ecom_db]
+}
+
+# 4. AWS Glue Catalog Table for Raw CSV (Before ETL comparison in Athena)
+resource "aws_glue_catalog_table" "raw_events_table" {
+  name          = "raw_events"
+  database_name = aws_glue_catalog_database.ecom_db.name
+  table_type    = "EXTERNAL_TABLE"
+
+  parameters = {
+    "classification"         = "csv"
+    "typeOfData"             = "file"
+    "EXTERNAL"               = "TRUE"
+    "skip.header.line.count" = "1"
+  }
+
+  storage_descriptor {
+    location      = "s3://${aws_s3_bucket.raw.id}/${var.raw_data_prefix}"
+    input_format  = "org.apache.hadoop.mapred.TextInputFormat"
+    output_format = "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat"
+
+    ser_de_info {
+      name                  = "LazySimpleSerDe"
+      serialization_library = "org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe"
+      parameters = {
+        "field.delim"          = ","
+        "serialization.format" = ","
+      }
+    }
+
+    columns {
+      name = "event_time"
+      type = "string"
+    }
+    columns {
+      name = "event_type"
+      type = "string"
+    }
+    columns {
+      name = "product_id"
+      type = "string"
+    }
+    columns {
+      name = "category_id"
+      type = "string"
+    }
+    columns {
+      name = "category_code"
+      type = "string"
+    }
+    columns {
+      name = "brand"
+      type = "string"
+    }
+    columns {
+      name = "price"
+      type = "string"
+    }
+    columns {
+      name = "user_id"
+      type = "string"
+    }
+    columns {
+      name = "user_session"
       type = "string"
     }
   }

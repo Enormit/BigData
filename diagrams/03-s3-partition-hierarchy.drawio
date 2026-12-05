@@ -1,0 +1,51 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="raw_zone" value="TRƯỚC XỬ LÝ: S3 Raw Zone (5,406.01 MB)" style="swimlane;startSize=34;fillColor=#FEF2F2;strokeColor=#DC2626;fontColor=#7F1D1D;fontStyle=1;fontSize=12;rounded=1;arcSize=4;html=1;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="40" y="50" width="380" height="390" as="geometry"/>
+    </mxCell>
+    <mxCell id="raw_uri" value="&lt;b&gt;s3://ecom-bigdata-dev-raw-fd847a01/input/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=11;" vertex="1" parent="raw_zone">
+      <mxGeometry x="25" y="55" width="330" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="raw_file" value="&lt;b&gt;Tệp đơn: 2019-Oct.csv&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Định dạng: Văn bản CSV phẳng (UTF-8)&lt;br&gt;• Tổ chức đĩa: Hướng dòng (Row-oriented)&lt;br&gt;• Trạng thái nén: Không nén (Uncompressed)&lt;br&gt;• Phân vùng: Không có phân vùng thư mục&lt;br&gt;• Dung lượng: 5,406.01 MB (5.3 GiB)&lt;br&gt;• Truy vấn Athena: Bắt buộc quét 100% tệp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;fontColor=#0F172A;align=left;spacingLeft=14;fontSize=11;" vertex="1" parent="raw_zone">
+      <mxGeometry x="25" y="135" width="330" height="220" as="geometry"/>
+    </mxCell>
+    <mxCell id="proc_zone" value="SAU XỬ LÝ: S3 Processed Zone (1,926.65 MB — Tiết kiệm 64.36%)" style="swimlane;startSize=34;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#064E3B;fontStyle=1;fontSize=12;rounded=1;arcSize=4;html=1;collapsible=0;" vertex="1" parent="1">
+      <mxGeometry x="660" y="50" width="700" height="390" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_year" value="&lt;b&gt;events/year=2019/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="proc_zone">
+      <mxGeometry x="230" y="55" width="240" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_month" value="&lt;b&gt;month=10/&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=12;" vertex="1" parent="proc_zone">
+      <mxGeometry x="230" y="150" width="240" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_view" value="&lt;b&gt;event_type=view/&lt;/b&gt;&lt;br&gt;4 tệp *.snappy.parquet&lt;br&gt;~1.8 GB (40,708,807 dòng)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#0F172A;fontSize=11;" vertex="1" parent="proc_zone">
+      <mxGeometry x="25" y="265" width="200" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_cart" value="&lt;b&gt;event_type=cart/&lt;/b&gt;&lt;br&gt;4 tệp *.snappy.parquet&lt;br&gt;52.5 MB (898,294 dòng)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontColor=#0F172A;fontSize=11;" vertex="1" parent="proc_zone">
+      <mxGeometry x="250" y="265" width="200" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="p_purch" value="&lt;b&gt;event_type=purchase/&lt;/b&gt;&lt;br&gt;4 tệp *.snappy.parquet&lt;br&gt;47.3 MB (742,773 dòng)&lt;br&gt;&lt;i&gt;(Athena chỉ quét 2.53 MB)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#0F172A;fontSize=11;" vertex="1" parent="proc_zone">
+      <mxGeometry x="475" y="265" width="200" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="er1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#DC2626;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="raw_uri" target="raw_file" parent="raw_zone">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ep1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#2563EB;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="p_year" target="p_month" parent="proc_zone">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ep2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#059669;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="p_month" target="p_view" parent="proc_zone">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ep3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#059669;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="p_month" target="p_cart" parent="proc_zone">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="ep4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;strokeColor=#D97706;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="p_month" target="p_purch" parent="proc_zone">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_main" value="AWS Glue 4.0&lt;br&gt;Parquet + Snappy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=3;strokeColor=#7C3AED;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="raw_zone" target="proc_zone" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

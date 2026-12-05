@@ -1,0 +1,428 @@
+{
+  "02A_sample_raw": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "69a5fb28-40b9-4bf3-af88-78483f04edaa",
+    "engine_ms": 57077,
+    "total_ms": 57214,
+    "scanned_bytes": 1653760,
+    "rows": [
+      [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      [
+        "2019-10-03 12:26:50 UTC",
+        "view",
+        "17900196",
+        "2053013560178508465",
+        "construction.tools.generator",
+        "firman",
+        "1377.25",
+        "514465215",
+        "a91dceb0-3439-4774-ac99-6bb441a392f5"
+      ],
+      [
+        "2019-10-03 12:26:50 UTC",
+        "view",
+        "1002524",
+        "2053013555631882655",
+        "electronics.smartphone",
+        "apple",
+        "513.40",
+        "503347063",
+        "971c9398-ff5e-4cbb-8f20-7c007c696875"
+      ],
+      [
+        "2019-10-03 12:26:50 UTC",
+        "view",
+        "1004856",
+        "2053013555631882655",
+        "electronics.smartphone",
+        "samsung",
+        "132.17",
+        "523588323",
+        "54bf6c25-54db-49d2-bfa1-e3a0124e9354"
+      ],
+      [
+        "2019-10-03 12:26:50 UTC",
+        "view",
+        "3200013",
+        "2053013555321504139",
+        "appliances.kitchen.meat_grinder",
+        "panasonic",
+        "101.65",
+        "515045171",
+        "ad9e7339-2d3b-45d4-a4bd-ec014ca5f2cd"
+      ],
+      [
+        "2019-10-03 12:26:50 UTC",
+        "view",
+        "1005135",
+        "2053013555631882655",
+        "electronics.smartphone",
+        "apple",
+        "1747.79",
+        "514904179",
+        "6c758cd3-84d8-4ee3-a31a-559ae7301e48"
+      ]
+    ],
+    "error": ""
+  },
+  "02B_sample_parquet": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "90e45111-1ac7-4115-994b-b4e26d14e133",
+    "engine_ms": 1275,
+    "total_ms": 1400,
+    "scanned_bytes": 3869043,
+    "rows": [
+      [
+        "event_timestamp",
+        "event_type",
+        "product_id",
+        "brand",
+        "main_category",
+        "price",
+        "price_tier",
+        "user_id",
+        "year",
+        "month"
+      ],
+      [
+        "2019-10-16 07:06:05.000",
+        "purchase",
+        "1004856",
+        "samsung",
+        "electronics",
+        "131.64",
+        "mid_range",
+        "560061526",
+        "2019",
+        "10"
+      ],
+      [
+        "2019-10-02 10:16:36.000",
+        "purchase",
+        "1004246",
+        "apple",
+        "electronics",
+        "732.19",
+        "premium",
+        "552005472",
+        "2019",
+        "10"
+      ],
+      [
+        "2019-10-16 10:10:09.000",
+        "purchase",
+        "1004749",
+        "samsung",
+        "electronics",
+        "196.92",
+        "mid_range",
+        "560061526",
+        "2019",
+        "10"
+      ],
+      [
+        "2019-10-25 13:49:06.000",
+        "purchase",
+        "1002633",
+        "apple",
+        "electronics",
+        "358.54",
+        "premium",
+        "516997366",
+        "2019",
+        "10"
+      ],
+      [
+        "2019-10-11 18:55:08.000",
+        "purchase",
+        "1004957",
+        "xiaomi",
+        "electronics",
+        "341.77",
+        "premium",
+        "557969357",
+        "2019",
+        "10"
+      ]
+    ],
+    "error": ""
+  },
+  "03A_audit_raw": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "adad6fe3-4343-4b2e-a907-8f06f0181965",
+    "engine_ms": 1244,
+    "total_ms": 1411,
+    "scanned_bytes": 5668784508,
+    "rows": [
+      [
+        "total_records",
+        "null_category_count",
+        "null_brand_count",
+        "invalid_price_count",
+        "missing_key_count"
+      ],
+      [
+        "42448764",
+        "13515609",
+        "6113008",
+        "68673",
+        "0"
+      ]
+    ],
+    "error": ""
+  },
+  "03B_audit_parquet": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "883a7fcd-b594-4c7d-881a-c2d095c93e9e",
+    "engine_ms": 1315,
+    "total_ms": 1454,
+    "scanned_bytes": 426573897,
+    "rows": [
+      [
+        "total_records",
+        "null_category_count",
+        "null_brand_count",
+        "invalid_price_count",
+        "missing_key_count"
+      ],
+      [
+        "42349874",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "error": ""
+  },
+  "04A_funnel_raw": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "abd5e5b0-ef8d-4509-9ec3-636c0c45f5ff",
+    "engine_ms": 2440,
+    "total_ms": 2590,
+    "scanned_bytes": 5668784508,
+    "rows": [
+      [
+        "event_type",
+        "total_events",
+        "unique_users",
+        "total_amount_usd"
+      ],
+      [
+        "view",
+        "40779399",
+        "3022130",
+        "1.178462422478E10"
+      ],
+      [
+        "cart",
+        "926516",
+        "337117",
+        "3.0929882898E8"
+      ],
+      [
+        "purchase",
+        "742849",
+        "347118",
+        "2.2995750227E8"
+      ]
+    ],
+    "error": ""
+  },
+  "04B_funnel_parquet": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "9407b07d-c99b-46f4-a5b9-d7d01cae4bfc",
+    "engine_ms": 968,
+    "total_ms": 1072,
+    "scanned_bytes": 238994510,
+    "rows": [
+      [
+        "event_type",
+        "total_events",
+        "unique_users",
+        "total_amount_usd"
+      ],
+      [
+        "view",
+        "40708807",
+        "3021273",
+        "1.178400333614E10"
+      ],
+      [
+        "cart",
+        "898294",
+        "337082",
+        "3.0072958443E8"
+      ],
+      [
+        "purchase",
+        "742773",
+        "347118",
+        "2.2993321263E8"
+      ]
+    ],
+    "error": ""
+  },
+  "05A_brands_raw": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "54313142-7446-41d7-b5d8-ffa642a157b3",
+    "engine_ms": 1168,
+    "total_ms": 1306,
+    "scanned_bytes": 5668784508,
+    "rows": [
+      [
+        "brand",
+        "total_purchases",
+        "total_revenue_usd",
+        "avg_price_usd"
+      ],
+      [
+        "apple",
+        "142873",
+        "1.1120926882E8",
+        "778.38"
+      ],
+      [
+        "samsung",
+        "172896",
+        "4.640753261E7",
+        "268.41"
+      ],
+      [
+        "xiaomi",
+        "56616",
+        "9194033.29",
+        "162.39"
+      ],
+      [
+        "huawei",
+        "23501",
+        "4883421.74",
+        "207.8"
+      ],
+      [
+        "acer",
+        "6882",
+        "3576719.52",
+        "519.72"
+      ],
+      [
+        "lg",
+        "8727",
+        "3387887.96",
+        "388.21"
+      ],
+      [
+        "lucente",
+        "11578",
+        "3124113.37",
+        "269.83"
+      ],
+      [
+        "sony",
+        "6729",
+        "2478196.68",
+        "368.29"
+      ],
+      [
+        "oppo",
+        "10891",
+        "2412959.76",
+        "221.56"
+      ],
+      [
+        "lenovo",
+        "4578",
+        "1752638.53",
+        "382.84"
+      ]
+    ],
+    "error": ""
+  },
+  "05B_brands_parquet": {
+    "state": "SUCCEEDED",
+    "query_execution_id": "a4976eae-0cfc-4497-b3a5-0e0454917fb2",
+    "engine_ms": 496,
+    "total_ms": 619,
+    "scanned_bytes": 2649958,
+    "rows": [
+      [
+        "brand",
+        "total_purchases",
+        "total_revenue_usd",
+        "avg_price_usd"
+      ],
+      [
+        "apple",
+        "142858",
+        "1.111994957E8",
+        "778.39"
+      ],
+      [
+        "samsung",
+        "172878",
+        "4.640203735E7",
+        "268.41"
+      ],
+      [
+        "xiaomi",
+        "56609",
+        "9192640.24",
+        "162.39"
+      ],
+      [
+        "huawei",
+        "23499",
+        "4883104.73",
+        "207.8"
+      ],
+      [
+        "acer",
+        "6880",
+        "3575715.69",
+        "519.73"
+      ],
+      [
+        "lg",
+        "8725",
+        "3387360.91",
+        "388.24"
+      ],
+      [
+        "lucente",
+        "11576",
+        "3123438.96",
+        "269.82"
+      ],
+      [
+        "sony",
+        "6729",
+        "2478196.68",
+        "368.29"
+      ],
+      [
+        "oppo",
+        "10887",
+        "2412033.98",
+        "221.55"
+      ],
+      [
+        "lenovo",
+        "4578",
+        "1752638.53",
+        "382.84"
+      ]
+    ],
+    "error": ""
+  }
+}

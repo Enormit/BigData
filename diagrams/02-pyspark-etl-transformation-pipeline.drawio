@@ -1,0 +1,54 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_bar" value="&lt;b&gt;QUY TRÌNH LÀM SẠCH, CHUẨN HÓA VÀ CHUYỂN HÓA DỮ LIỆU TRONG PYSPARK (AWS GLUE 4.0)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=none;fontColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="50" y="30" width="1290" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="s1" value="&lt;b&gt;1. Đọc Dữ Liệu Thô (S3 Raw)&lt;/b&gt;&lt;br&gt;• Định dạng: CSV (UTF-8, dấu phẩy)&lt;br&gt;• Khai báo Explicit Schema (9 cột)&lt;br&gt;• Tổng đầu vào: 42,448,764 dòng" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="50" y="105" width="315" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="s2" value="&lt;b&gt;2. Lọc Bản Ghi Lỗi (Cleansing)&lt;/b&gt;&lt;br&gt;• Khóa định danh IS NOT NULL&lt;br&gt;• Điều kiện giá: price &amp;gt; 0.0&lt;br&gt;• Loại 68,673 dòng giá âm / bằng 0" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="535" y="105" width="315" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="s3" value="&lt;b&gt;3. Điền Khuyết &amp;amp; Chuẩn Hóa Chuỗi&lt;/b&gt;&lt;br&gt;• category_code rỗng &amp;rarr; unknown.category&lt;br&gt;• brand rỗng &amp;rarr; generic&lt;br&gt;• Chuẩn hóa chữ thường lower(trim())" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#0F172A;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="105" width="315" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="s4" value="&lt;b&gt;4. Chuyển Đổi Kiểu &amp;amp; Làm Giàu&lt;/b&gt;&lt;br&gt;• event_time &amp;rarr; TIMESTAMP chuẩn&lt;br&gt;• Trích xuất: year, month, day, hour&lt;br&gt;• Tách main_category, sub_category&lt;br&gt;• Phân khúc: price_tier (3 mức)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F5F3FF;strokeColor=#7C3AED;fontColor=#0F172A;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="1025" y="325" width="315" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="s5" value="&lt;b&gt;5. Khử Trùng Lặp &amp;amp; Cache RAM&lt;/b&gt;&lt;br&gt;• Kiểm tra event_timestamp hợp lệ&lt;br&gt;• dropDuplicates theo 5 cột khóa&lt;br&gt;• Lưu bộ nhớ đệm .cache() trên Executor" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF2F2;strokeColor=#DC2626;fontColor=#0F172A;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="535" y="325" width="315" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="s6" value="&lt;b&gt;6. Ghi Parquet + Snappy (Đích)&lt;/b&gt;&lt;br&gt;• Định dạng: Columnar Parquet nén Snappy&lt;br&gt;• Đầu ra: 42,349,874 dòng sạch (99.77%)&lt;br&gt;• PartitionBy: year / month / event_type" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#0F172A;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="50" y="325" width="315" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="drop_note" value="&lt;b&gt;Tổng Bản Ghi Loại Bỏ: 98,890 dòng (0.23%)&lt;/b&gt;&lt;br&gt;68,673 dòng lỗi giá + 30,217 dòng trùng lặp" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="535" y="530" width="315" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="met_note" value="&lt;b&gt;Xuất Thống Kê: etl_summary.json&lt;/b&gt;&lt;br&gt;Thời gian: 684.31s | 62,031.2 dòng/giây" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#ECFDF5;strokeColor=#059669;fontColor=#065F46;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="50" y="530" width="315" height="68" as="geometry"/>
+    </mxCell>
+    <mxCell id="f1" value="42.45M dòng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#2563EB;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="s1" target="s2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f2" value="Hợp lệ khóa &amp;amp; giá" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#D97706;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="s2" target="s3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f3" value="Đã điền khuyết" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7C3AED;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="s3" target="s4" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f4" value="18 trường chuẩn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7C3AED;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="s4" target="s5" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f5" value="42.35M dòng sạch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;fontColor=#1E293B;defaultLabelBackgroundColor=page;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="s5" target="s6" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f6" value="Loại bỏ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#DC2626;fontColor=#991B1B;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="s5" target="drop_note" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="f7" value="Ghi S3 Artifacts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeWidth=1.5;strokeColor=#059669;fontColor=#065F46;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="s6" target="met_note" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

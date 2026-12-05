@@ -1,0 +1,12 @@
+{
+    "EngineExecutionTimeInMillis": 669,
+    "DataScannedInBytes": 2649958,
+    "TotalExecutionTimeInMillis": 793,
+    "QueryQueueTimeInMillis": 54,
+    "ServicePreProcessingTimeInMillis": 42,
+    "QueryPlanningTimeInMillis": 237,
+    "ServiceProcessingTimeInMillis": 28,
+    "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+    }
+}

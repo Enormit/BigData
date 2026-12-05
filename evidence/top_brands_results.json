@@ -1,0 +1,190 @@
+{
+    "ResultSet": {
+        "Rows": [
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "brand"
+                    },
+                    {
+                        "VarCharValue": "total_orders"
+                    },
+                    {
+                        "VarCharValue": "total_revenue_usd"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "apple"
+                    },
+                    {
+                        "VarCharValue": "142858"
+                    },
+                    {
+                        "VarCharValue": "1.111994957E8"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "samsung"
+                    },
+                    {
+                        "VarCharValue": "172878"
+                    },
+                    {
+                        "VarCharValue": "4.640203735E7"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "xiaomi"
+                    },
+                    {
+                        "VarCharValue": "56609"
+                    },
+                    {
+                        "VarCharValue": "9192640.24"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "huawei"
+                    },
+                    {
+                        "VarCharValue": "23499"
+                    },
+                    {
+                        "VarCharValue": "4883104.73"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "acer"
+                    },
+                    {
+                        "VarCharValue": "6880"
+                    },
+                    {
+                        "VarCharValue": "3575715.69"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "lg"
+                    },
+                    {
+                        "VarCharValue": "8725"
+                    },
+                    {
+                        "VarCharValue": "3387360.91"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "lucente"
+                    },
+                    {
+                        "VarCharValue": "11576"
+                    },
+                    {
+                        "VarCharValue": "3123438.96"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "sony"
+                    },
+                    {
+                        "VarCharValue": "6729"
+                    },
+                    {
+                        "VarCharValue": "2478196.68"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "oppo"
+                    },
+                    {
+                        "VarCharValue": "10887"
+                    },
+                    {
+                        "VarCharValue": "2412033.98"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "lenovo"
+                    },
+                    {
+                        "VarCharValue": "4578"
+                    },
+                    {
+                        "VarCharValue": "1752638.53"
+                    }
+                ]
+            }
+        ],
+        "ResultSetMetadata": {
+            "ColumnInfo": [
+                {
+                    "CatalogName": "hive",
+                    "SchemaName": "",
+                    "TableName": "",
+                    "Name": "brand",
+                    "Label": "brand",
+                    "Type": "varchar",
+                    "Precision": 2147483647,
+                    "Scale": 0,
+                    "Nullable": "UNKNOWN",
+                    "CaseSensitive": true
+                },
+                {
+                    "CatalogName": "hive",
+                    "SchemaName": "",
+                    "TableName": "",
+                    "Name": "total_orders",
+                    "Label": "total_orders",
+                    "Type": "bigint",
+                    "Precision": 19,
+                    "Scale": 0,
+                    "Nullable": "UNKNOWN",
+                    "CaseSensitive": false
+                },
+                {
+                    "CatalogName": "hive",
+                    "SchemaName": "",
+                    "TableName": "",
+                    "Name": "total_revenue_usd",
+                    "Label": "total_revenue_usd",
+                    "Type": "double",
+                    "Precision": 17,
+                    "Scale": 0,
+                    "Nullable": "UNKNOWN",
+                    "CaseSensitive": false
+                }
+            ]
+        }
+    },
+    "UpdateCount": 0
+}

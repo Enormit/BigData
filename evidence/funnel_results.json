@@ -1,0 +1,99 @@
+{
+    "ResultSet": {
+        "Rows": [
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "event_type"
+                    },
+                    {
+                        "VarCharValue": "total_events"
+                    },
+                    {
+                        "VarCharValue": "unique_active_users"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "view"
+                    },
+                    {
+                        "VarCharValue": "40708807"
+                    },
+                    {
+                        "VarCharValue": "3021273"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "cart"
+                    },
+                    {
+                        "VarCharValue": "898294"
+                    },
+                    {
+                        "VarCharValue": "337082"
+                    }
+                ]
+            },
+            {
+                "Data": [
+                    {
+                        "VarCharValue": "purchase"
+                    },
+                    {
+                        "VarCharValue": "742773"
+                    },
+                    {
+                        "VarCharValue": "347118"
+                    }
+                ]
+            }
+        ],
+        "ResultSetMetadata": {
+            "ColumnInfo": [
+                {
+                    "CatalogName": "hive",
+                    "SchemaName": "",
+                    "TableName": "",
+                    "Name": "event_type",
+                    "Label": "event_type",
+                    "Type": "varchar",
+                    "Precision": 2147483647,
+                    "Scale": 0,
+                    "Nullable": "UNKNOWN",
+                    "CaseSensitive": true
+                },
+                {
+                    "CatalogName": "hive",
+                    "SchemaName": "",
+                    "TableName": "",
+                    "Name": "total_events",
+                    "Label": "total_events",
+                    "Type": "bigint",
+                    "Precision": 19,
+                    "Scale": 0,
+                    "Nullable": "UNKNOWN",
+                    "CaseSensitive": false
+                },
+                {
+                    "CatalogName": "hive",
+                    "SchemaName": "",
+                    "TableName": "",
+                    "Name": "unique_active_users",
+                    "Label": "unique_active_users",
+                    "Type": "bigint",
+                    "Precision": 19,
+                    "Scale": 0,
+                    "Nullable": "UNKNOWN",
+                    "CaseSensitive": false
+                }
+            ]
+        }
+    },
+    "UpdateCount": 0
+}

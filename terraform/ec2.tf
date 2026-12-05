@@ -1,5 +1,7 @@
 # Security Group for EC2 Ingestion Node
 resource "aws_security_group" "ec2_ingest_sg" {
+  count = var.enable_ec2_ingestion ? 1 : 0
+
   name        = "${var.project_name}-${var.environment}-ec2-ingest-sg"
   description = "Security group for EC2 Ingestion Node downloading and uploading dataset"
   vpc_id      = data.aws_vpc.default.id
@@ -38,7 +40,7 @@ resource "aws_instance" "ingestion_node" {
   instance_type        = var.ec2_instance_type
   iam_instance_profile = aws_iam_instance_profile.ec2_ingestion_profile.name
 
-  vpc_security_group_ids = [aws_security_group.ec2_ingest_sg.id]
+  vpc_security_group_ids = [aws_security_group.ec2_ingest_sg[0].id]
   subnet_id              = tolist(data.aws_subnets.default.ids)[0]
   key_name               = var.ssh_key_name != "" ? var.ssh_key_name : null
 
